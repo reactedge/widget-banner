@@ -3,86 +3,59 @@
     "slides": [
       {
         "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/banner.png",
-          "alt": "Banner Widget"
+          "src": "/assets/banner/florist/931168.webp",
+          "alt": "Deep red and ivory ranunculus, peach carnations and winter berries among eucalyptus leaves"
+        },
+        "jsx": {
+          "type": "offer",
+          "theme": "florist",
+          "label": "Seasonal offer",
+          "heading": "Winter in",
+          "emphasis": "Bloom",
+          "description": "Rich reds, soft peaches and fragrant eucalyptus, hand-tied for the festive season.",
+          "price": "£35",
+          "action": {
+            "label": "Enquire now",
+            "href": "/contact?bouquet=Winter%20in%20Bloom"
+          }
         }
       },
       {
         "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/banner.svg",
-          "alt": "Banner Widget (SVG)"
+          "src": "/assets/banner/florist/931176.webp",
+          "alt": "Paper-wrapped bouquet of blush pink ranunculus"
+        },
+        "jsx": {
+          "type": "offer",
+          "theme": "florist",
+          "label": "Seasonal offer",
+          "heading": "Blush",
+          "emphasis": "Bouquet",
+          "description": "A generous handful of pink ranunculus, wrapped in paper and ready to give.",
+          "price": "£30",
+          "action": {
+            "label": "Enquire now",
+            "href": "/contact?bouquet=Blush%20Bouquet"
+          }
         }
       },
       {
         "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/booking.png",
-          "alt": "Booking Widget"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/booking.svg",
-          "alt": "Booking Widget (SVG)"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/contactus.png",
-          "alt": "Contact Form Widget"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/contactus.svg",
-          "alt": "Contact Form Widget (SVG)"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/intentdiscovery.png",
-          "alt": "Intent Discovery Widget"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/intentdiscovery.svg",
-          "alt": "Intent Discovery Widget (SVG)"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/megamenu.png",
-          "alt": "Mega Menu Widget"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/megamenu.svg",
-          "alt": "Mega Menu Widget (SVG)"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/regionmap.png",
-          "alt": "Region Map Widget"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/regionmap.svg",
-          "alt": "Region Map Widget (SVG)"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/storefinder.png",
-          "alt": "Store Finder Widget"
-        }
-      },
-      {
-        "image": {
-          "src": "https://reactedge.net/wp-content/themes/digitalrisedorset/images/widgets/banner/storefinder.svg",
-          "alt": "Store Finder Widget (SVG)"
+          "src": "/assets/banner/florist/931179.webp",
+          "alt": "Golden yellow, apricot and pale pink garden roses"
+        },
+        "jsx": {
+          "type": "offer",
+          "theme": "florist",
+          "label": "Seasonal offer",
+          "heading": "Golden",
+          "emphasis": "Hour",
+          "description": "Apricot roses and golden blooms to bring a little warmth to the shortest days.",
+          "price": "£40",
+          "action": {
+            "label": "Enquire now",
+            "href": "/contact?bouquet=Golden%20Hour"
+          }
         }
       }
     ],
@@ -92,9 +65,8 @@
         "tablet": "slider",
         "mobile": "slider"
       },
-      "imageWidth": 360,
-      "imageHeight": 170,
-      "zoomActive": false
+      "imageWidth": 1600,
+      "imageHeight": 2133
     }
   }
 }

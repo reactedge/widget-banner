@@ -1,15 +1,11 @@
-import {readWidgetConfig} from "../config/Config.ts";
-import {BannerStatic} from "../../components/BannerStatic.tsx";
+import { WidgetActivity } from "@reactedge/framework/activity";
+import { LocalInstanceStateContext } from "../../activity/Context/ActivityContext.tsx";
+import { WIDGET_ID } from "../config/Config.ts";
+import { WidgetWrapper } from "../WidgetWrapper.tsx";
 
-type Props = {
-    contract?: unknown;
-};
-
-export const WidgetView = ({ contract }: Props) => {
-    const config = readWidgetConfig(contract);
-
-    if (!config) return null;
-
-    return <BannerStatic slides={config.slides} config={config.settings} />;
-};
-
+// Server previews have no host element from which to read an instance ID.
+export const WidgetView = ({ contract }: { contract?: unknown }) => (
+    <LocalInstanceStateContext.Provider value={new WidgetActivity(WIDGET_ID)}>
+        <WidgetWrapper contract={contract} />
+    </LocalInstanceStateContext.Provider>
+);

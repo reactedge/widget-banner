@@ -1,3 +1,4 @@
+import { getOffer } from "./BannerSlide/offer.ts";
 import { useEffect, useState } from "react";
 import type { BannerSliderProps } from "./Types.ts";
 import { BannerSlide } from "./BannerSlide.tsx";
@@ -26,44 +27,30 @@ export const BannerSlider = ({ slides, visibleSlides }: BannerSliderProps) => {
         });
     }, [activity, end, start, tileMode, totalGroups, visibleSlides]);
 
+    const navigation = { current: currentIndex, total: totalGroups, onChange: setCurrentIndex };
+    const inline = !tileMode && !!getOffer(slides[start]?.jsx);
     return (
-        <div className="re-banner-media">
-            <div className="re-banner-viewport">
-                <div
-                    className={`re-banner-track ${tileMode
-                            ? "re-banner-track--tiles"
-                            : "re-banner-track--single"
-                        }`}
-                >
-                    {slides.slice(start, end).map((slide, i) => {
-                        const absoluteIndex = start + i;
-
-                        return (
-                            <BannerSlide
-                                key={absoluteIndex}
-                                slide={slide}
-                                isActive={currentIndex === absoluteIndex}
-                                tileMode={tileMode}
-                                visibleSlides={visibleSlides}
-                            />
-                        );
-                    })}
-
-                    <NavigationArrows
-                        current={currentIndex}
-                        total={totalGroups}
-                        onChange={setCurrentIndex}
-                    />
-                </div>
-            </div>
-
-            <div className="re-banner-navigation">
-                <NavigationDots
-                    current={currentIndex}
-                    total={totalGroups}
-                    onChange={setCurrentIndex}
-                />
-            </div>
-        </div>
+        <section className="re-banner-media" aria-roledescription="carousel" aria-label="Banner">
+            <section className="re-banner-viewport" aria-label="Slides">
+                <section className={`re-banner-track re-banner-track--${tileMode ? "tiles" : "single"}`} aria-live="polite">
+                    {slides.slice(start, end).map((slide, i) => (
+                        <BannerSlide
+                            key={i}
+                            slide={slide}
+                            isActive={i === 0}
+                            tileMode={tileMode}
+                            visibleSlides={visibleSlides}
+                            navigation={inline && totalGroups > 1 ? navigation : undefined}
+                        />
+                    ))}
+                    {!inline && totalGroups > 1 && <NavigationArrows {...navigation} />}
+                </section>
+            </section>
+            {!inline && totalGroups > 1 && (
+                <footer className="re-banner-navigation">
+                    <NavigationDots {...navigation} />
+                </footer>
+            )}
+        </section>
     );
 };

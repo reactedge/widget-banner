@@ -1,14 +1,20 @@
-import {test, expect} from '@playwright/test';
-import type { Locator } from "@playwright/test";
-import {WIDGET_ID} from "../src/bootstrap/config/Config.ts";
+import { test, expect, type Locator, type Page } from "@playwright/test";
+import { WIDGET_ID } from "../src/bootstrap/config/Config.ts";
+import { florist, gallery, mixed, plain } from "./fixtures.ts";
 
-test.describe('Banner Widget', () => {
-    let widget;
+async function openBanner(page: Page, contract: unknown) {
+    await page.route("**/default.json", route => route.fulfill({ json: contract }));
+    await page.goto("/?reactedge_debug=eager");
+    const widget = page.locator(`${WIDGET_ID}-widget`);
+    await expect(widget).toBeVisible();
+    return widget;
+}
 
-    test.beforeEach(async ({page}) => {
-        await page.goto('/?reactedge_debug=eager');
-        widget = page.locator(`${WIDGET_ID}-widget`);
-        await expect(widget).toBeVisible();
+test.describe("Image-only banner", () => {
+    let widget: Locator;
+
+    test.beforeEach(async ({ page }) => {
+        widget = await openBanner(page, plain);
     });
 
     test('Banner widget finds its slides', async () => {
@@ -17,7 +23,7 @@ test.describe('Banner Widget', () => {
 
     test.describe('mobile behaviour', () => {
 
-        test.use({ viewport: { width: 375, height: 667 } });
+        test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
 
         test('Banner next button activates next image on mobile', async () => {
             const activeBefore = widget.locator('[data-banner-active="true"]');
@@ -78,7 +84,7 @@ test.describe('Banner Widget', () => {
 
 
         test('Banner never has more than one active slide', async () => {
-            await page.setViewportSize({width: 375, height: 667});
+
 
             const next = widget.locator('[data-banner-next]');
             const prev = widget.locator('[data-banner-prev]');
@@ -101,43 +107,85 @@ test.describe('Banner Widget', () => {
             await expect(widget.locator('[data-banner-active="true"]')).toHaveCount(1);
         });
 
+    });
+});
+
+test.describe("Florist offers", () => {
+    let widget: Locator;
+
+    test.beforeEach(async ({ page }) => {
+        widget = await openBanner(page, florist);
+    });
+
+    test.describe("mobile behaviour", () => {
+        test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+
         test('Banner supports keyboard navigation on mobile', async () => {
-            await widget.focus();
+            const next = widget.locator('[data-banner-next]');
+            await next.press("ArrowRight");
+            await expect(widget.getByRole("heading")).toHaveText("Blush Bouquet");
+            await expect(next).toBeFocused();
+            await next.press("ArrowLeft");
+            await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
+        });
 
-            const first = await widget
-                .locator('[data-banner-active="true"]')
-                .first();
-
-            const next = page.locator('[data-banner-next]');
-            await next.focus();
-            await page.keyboard.press('ArrowRight');
-
-            const second = await widget
-                .locator('[data-banner-active="true"]')
-                .first();
-
-            expect(second).not.toEqual(first);
+        test("stacks each photo above its copy without horizontal scrolling", async ({ page }) => {
+            for (const width of [320, 375, 430]) {
+                await page.setViewportSize({ width, height: 740 });
+                await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+                const image = await widget.locator("img").boundingBox();
+                const heading = await widget.getByRole("heading").boundingBox();
+                expect(image!.height).toBeGreaterThan(0);
+                expect(image!.y + image!.height).toBeLessThan(heading!.y);
+                await widget.locator("[data-banner-next]").tap();
+            }
         });
     });
 
-
-    test.describe('desktop behaviour', () => {
-
-        test.use({ viewport: { width: 1280, height: 800 } });
-
-        test('shows all slides statically', async ({ page }) => {
-            const banner = page.locator('banner-widget');
-            await expectSlidesToBeVisible(banner);
-        });
-
-
-        test('Banner desktop mode ignores next and prev', async () => {
-            await expectSlidesToBeVisible(widget);
-
-            // Either all active, or no active flags at all
-            await expect(widget.locator('[data-banner-active="true"]')).toHaveCount(0);
-        });
+    test("updates the offer, price and enquiry together and wraps around", async () => {
+        await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
+        await expect(widget.locator("img")).toHaveJSProperty("naturalWidth", 1600);
+        await widget.getByRole("button", { name: "Previous offer" }).click();
+        await expect(widget.getByRole("heading")).toHaveText("Golden Hour");
+        await expect(widget.locator("figcaption")).toContainText("£40");
+        await expect(widget.getByRole("link")).toHaveAttribute("href", "/contact?bouquet=Golden%20Hour");
+        await expect(widget.getByRole("progressbar")).toHaveAttribute("value", "3");
+        await widget.getByRole("button", { name: "Next offer" }).click();
+        await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
     });
+
+});
+
+test("static images load without any florist styles, fonts or decorations", async ({ page }) => {
+    const themeRequests: string[] = [];
+    page.on("request", request => {
+        if (/\/assets\/banner\/.*\.(css|woff2|svg)$/.test(request.url())) themeRequests.push(request.url());
+    });
+    const widget = await openBanner(page, gallery);
+    await expect(widget.getByRole("button")).toHaveCount(0);
+    await expect(widget.locator("img")).toHaveCount(gallery.data.slides.length);
+    for (const { image } of gallery.data.slides) {
+        const photo = widget.getByAltText(image.alt);
+        await expect(photo).toBeVisible();
+        await expect(photo).toHaveAttribute("src", image.src);
+        await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+    await page.evaluate(() => document.fonts.ready);
+    expect(themeRequests).toEqual([]);
+});
+
+test("loads theme CSS on the first offer and restores the plain image on return", async ({ page }) => {
+    const widget = await openBanner(page, mixed);
+    const photo = widget.getByAltText("Photo 931168");
+    const styles = page.locator('link[rel="stylesheet"][href*="/assets/banner/florist/"]');
+    await expect(photo).toBeVisible();
+    await expect(styles).toHaveCount(0);
+    await widget.locator("[data-banner-next]").click();
+    await expect(widget.locator(".florist-offer")).toHaveCSS("display", "grid");
+    await expect(styles.first()).toBeAttached();
+    await widget.locator("[data-banner-prev]").click();
+    await expect(photo).toBeVisible();
+    await expect(widget.locator(".florist-offer")).toHaveCount(0);
 });
 
 async function expectSlidesToBeVisible(
