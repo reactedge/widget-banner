@@ -1,6 +1,6 @@
 import {type BannerSettingConfig, type BannerSlide} from "../../components/Types.ts";
 import {normalizeOptionalFields, parseConfig, type SchemaWidgetConfig} from "./ConfigSchema.ts";
-import type {WidgetActivity} from "@reactedge/framework/activity";
+import type {Activity} from "@reactedge/framework/activity";
 
 export interface WidgetConfig {
     readonly slides: BannerSlide[]
@@ -27,7 +27,7 @@ export const WIDGET_ID = 'banner';
  */
 export function readWidgetConfig(
     rawConfig: unknown,
-    activity?: WidgetActivity
+    activity?: Activity
 ): WidgetConfig {
     try {
         const contract = parseConfig(rawConfig);
