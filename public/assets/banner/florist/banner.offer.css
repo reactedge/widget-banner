@@ -17,8 +17,8 @@
   font-style: italic;
   font-display: swap;
 }
-.re-banner-florist { container-type: inline-size; }
-.florist-offer {
+.reactedge-banner .re-banner-florist { container-type: inline-size; }
+.reactedge-banner .florist-offer {
     --ink: #193e30;
     --cream: #fffcf4;
     --line: color-mix(in srgb, var(--ink) 24%, transparent);
@@ -36,9 +36,9 @@
     margin-inline: auto;
     text-align: left;
 }
-.florist-offer * { box-sizing: border-box; }
-.florist-offer svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 1.7; }
-.florist-offer :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.reactedge-banner .florist-offer * { box-sizing: border-box; }
+.reactedge-banner .florist-offer svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 1.7; }
+.reactedge-banner .florist-offer :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 @container (max-width: 700px) {
-    .florist-offer { display: flex; flex-direction: column; }
+    .reactedge-banner .florist-offer { display: flex; flex-direction: column; }
 }

@@ -3,7 +3,8 @@
 Each slide requires an image. Omit `jsx` for an image-only slide. See
 [the florist contract](public/default.json) for a complete carousel.
 
-Set `jsx.theme` to `florist` for the seasonal offer layout. Plain images and custom React elements use the standard banner controls and styles.
+An offer uses the `florist` theme by default. Its stylesheets load when the offer renders.
+Plain images and custom React elements use the standard banner controls and styles.
 
 ```json
 {
