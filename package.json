@@ -1,7 +1,7 @@
 {
   "name": "widget-banner",
   "private": true,
-  "version": "0.8.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "test": "tsx --tsconfig tsconfig.app.json --test tests/contract.test.tsx",
