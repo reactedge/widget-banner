@@ -1,3 +1,12 @@
 node_modules/
 dist/
-test-results/
+dist-ssr/
+*.tsbuildinfo
+coverage/
+.env
+.env.local
+.env.*.local
+/public/reactedge-runtime.json
+.idea/
+.vscode/
+.DS_Store
