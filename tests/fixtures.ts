@@ -1,5 +1,5 @@
 const images = [931168, 931176, 931179].map(id => ({
-    image: { src: `/assets/banner/${id}.webp`, alt: `Photo ${id}` },
+    image: { src: `/assets/banner/florist/${id}.webp`, alt: `Photo ${id}` },
 }));
 
 const settings = {

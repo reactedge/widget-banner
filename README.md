@@ -8,7 +8,7 @@ Plain images and custom React elements use the standard banner controls and styl
 
 ```json
 {
-  "image": { "src": "/assets/banner/931168.webp", "alt": "Red and ivory ranunculus" },
+  "image": { "src": "/assets/banner/florist/931168.webp", "alt": "Red and ivory ranunculus" },
   "jsx": {
     "type": "offer",
     "theme": "florist",
@@ -22,7 +22,7 @@ Plain images and custom React elements use the standard banner controls and styl
 }
 ```
 
-Serve the contents of `public/assets/banner/` at `/assets/banner/`.
+Serve the contents of `public/assets/banner/florist/` at `/assets/banner/florist/`.
 The host handles the enquiry route. Links accept root-relative paths or HTTP(S) URLs.
 
 In a React host, pass a React element directly in the contract to render

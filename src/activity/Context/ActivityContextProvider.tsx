@@ -15,9 +15,9 @@ export const ActivityContextProvider: React.FC<InstanceStateProviderProps> = ({
          hostElement
      }) => {
 
-    const host = hostElement ?? (typeof document === "undefined" ? undefined : document.documentElement);
+    const host = hostElement ?? document.documentElement;
 
-    const activity = new WidgetActivity(WIDGET_ID, host?.dataset.instance)
+    const activity = new WidgetActivity(WIDGET_ID, host.dataset.instance)
 
     return (
         <LocalStateProvider
