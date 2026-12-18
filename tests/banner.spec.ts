@@ -17,7 +17,7 @@ test.describe('Banner Widget', () => {
 
     test.describe('mobile behaviour', () => {
 
-        test.use({ viewport: { width: 375, height: 667 } });
+        test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
 
         test('Banner next button activates next image on mobile', async () => {
             const activeBefore = widget.locator('[data-banner-active="true"]');
@@ -110,10 +110,16 @@ test.describe('Banner Widget', () => {
             await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
         });
 
-        test("stacks the photo above the copy", async () => {
-            const image = await widget.locator("img").boundingBox();
-            const heading = await widget.getByRole("heading").boundingBox();
-            expect(image!.y + image!.height).toBeLessThan(heading!.y);
+        test("stacks each photo above its copy without horizontal scrolling", async ({ page }) => {
+            for (const width of [320, 375, 430]) {
+                await page.setViewportSize({ width, height: 740 });
+                await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+                const image = await widget.locator("img").boundingBox();
+                const heading = await widget.getByRole("heading").boundingBox();
+                expect(image!.height).toBeGreaterThan(0);
+                expect(image!.y + image!.height).toBeLessThan(heading!.y);
+                await widget.locator("[data-banner-next]").tap();
+            }
         });
     });
 
