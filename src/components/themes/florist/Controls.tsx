@@ -1,4 +1,4 @@
-import type { NavigationProps } from "../Types.ts";
+import type { NavigationProps } from "../../Types.ts";
 import { Arrow } from "./Arrow.tsx";
 
 export function Controls({ current, total, onChange }: NavigationProps) {

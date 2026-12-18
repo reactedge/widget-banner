@@ -18,6 +18,7 @@ const ImageSchema = z.object({
 const text = z.string().trim().min(1);
 const OfferSchema = z.strictObject({
     type: z.literal("offer"),
+    theme: z.literal("florist"),
     label: text,
     heading: text,
     emphasis: text,

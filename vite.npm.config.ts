@@ -26,6 +26,9 @@ export default defineConfig({
     ),
   },
   build: createNpmBuildDefaults<BuildOptions>({
-    widgetName, version: pkg.version, widgetRoot: widgetDir, entry: "api/package.ts",
+    widgetName,
+    version: pkg.version,
+    widgetRoot: widgetDir,
+    entry: "api/package.ts",
   }),
 });

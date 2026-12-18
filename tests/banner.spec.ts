@@ -142,9 +142,16 @@ test.describe('Banner Widget', () => {
                 settings: { mode: { desktop: "static", tablet: "slider", mobile: "slider" }, imageWidth: 1600, imageHeight: 2133 },
             },
         } }));
+        const themeRequests: string[] = [];
+        page.on("request", request => {
+            if (/\.(woff2|svg)$/.test(request.url())) themeRequests.push(request.url());
+        });
         await page.reload();
         await expect(widget.locator("[data-banner-slide]")).toHaveCount(3);
         await expect(widget.getByRole("button")).toHaveCount(0);
+        await expect(widget.locator("img").first()).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        expect(themeRequests).toEqual([]);
     });
 });
 

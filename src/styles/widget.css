@@ -4,9 +4,7 @@
 @import "banner.static.css";
 @import "banner.arrows.css";
 
-
-
-@import "banner.offer.css";
-@import "banner.copy.css";
-@import "banner.visual.css";
-@import "banner.controls.css";
+@import "themes/florist/banner.offer.css";
+@import "themes/florist/banner.copy.css";
+@import "themes/florist/banner.visual.css";
+@import "themes/florist/banner.controls.css";

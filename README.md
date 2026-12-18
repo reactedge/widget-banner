@@ -3,13 +3,14 @@
 Each slide requires an image. Omit `jsx` for an image-only slide. See
 [the florist contract](public/default.json) for a complete carousel.
 
-JSON contracts can select the built-in offer layout.
+Set `jsx.theme` to `florist` for the seasonal offer layout. Plain images and custom React elements use the standard banner controls and styles.
 
 ```json
 {
   "image": { "src": "/assets/banner/931168.webp", "alt": "Red and ivory ranunculus" },
   "jsx": {
     "type": "offer",
+    "theme": "florist",
     "label": "Seasonal offer",
     "heading": "Winter in",
     "emphasis": "Bloom",
@@ -23,8 +24,8 @@ JSON contracts can select the built-in offer layout.
 Serve the contents of `public/assets/banner/` at `/assets/banner/`.
 The host handles the enquiry route. Links accept root-relative paths or HTTP(S) URLs.
 
-In a React host, pass a React element directly in the contract to replace
-the copy beside the image, for example `{ image, jsx: <Promotion /> }`.
+In a React host, pass a React element directly in the contract to render
+custom content beside the image, for example `{ image, jsx: <Promotion /> }`.
 Keep this contract in memory. JSON cannot serialize React elements and the
 widget does not evaluate JSX strings. When hydrating, supply matching content
 to the server and client.

@@ -1,3 +1,4 @@
+import { getFloristOffer } from "./BannerSlide/offer.ts";
 import { useEffect, useState } from "react";
 import type { BannerSliderProps } from "./Types.ts";
 import { BannerSlide } from "./BannerSlide.tsx";
@@ -27,7 +28,7 @@ export const BannerSlider = ({ slides, visibleSlides }: BannerSliderProps) => {
     }, [activity, end, start, tileMode, totalGroups, visibleSlides]);
 
     const navigation = { current: currentIndex, total: totalGroups, onChange: setCurrentIndex };
-    const inline = !tileMode && !!slides[start]?.jsx;
+    const inline = !tileMode && !!getFloristOffer(slides[start]?.jsx);
     return (
         <section className="re-banner-media" aria-roledescription="carousel" aria-label="Banner">
             <section className="re-banner-viewport" aria-label="Slides">

@@ -1,5 +1,8 @@
-import { WidgetRoot } from "../widget-root.tsx";
+import { ActivityContextProvider } from "../../activity/Context/ActivityContextProvider.tsx";
+import { WidgetWrapper } from "../WidgetWrapper.tsx";
 
 export const WidgetView = ({ contract }: { contract?: unknown }) => (
-    <WidgetRoot contract={contract} bootstrap={undefined} />
+    <ActivityContextProvider>
+        <WidgetWrapper contract={contract} />
+    </ActivityContextProvider>
 );

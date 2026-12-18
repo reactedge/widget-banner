@@ -17,8 +17,8 @@
   font-style: italic;
   font-display: swap;
 }
-.re-banner-track, .banner-static-item { container-type: inline-size; }
-.re-banner-slide.offers {
+.re-banner-florist { container-type: inline-size; }
+.florist-offer {
     --ink: #193e30;
     --cream: #fffcf4;
     --line: color-mix(in srgb, var(--ink) 24%, transparent);
@@ -30,13 +30,15 @@
     color: var(--ink);
     font: 17px/1.6 BannerDM, sans-serif;
     border-radius: 28px;
+    width: 100%;
     max-width: 1376px;
+    overflow: hidden;
     margin-inline: auto;
     text-align: left;
 }
-.offers * { box-sizing: border-box; }
-.offers svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 1.7; }
-.offers :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.florist-offer * { box-sizing: border-box; }
+.florist-offer svg { flex: none; width: 1.3em; height: 1.3em; stroke-width: 1.7; }
+.florist-offer :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 @container (max-width: 700px) {
-    .re-banner-slide.offers { display: flex; flex-direction: column; }
+    .florist-offer { display: flex; flex-direction: column; }
 }
