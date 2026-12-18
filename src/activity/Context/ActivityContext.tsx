@@ -1,4 +1,4 @@
 import {createContext} from "react";
-import type {Activity} from "@reactedge/framework/activity";
+import type {WidgetActivity} from "@reactedge/framework/activity";
 
-export const LocalInstanceStateContext = createContext<Activity | undefined>(undefined);
+export const LocalInstanceStateContext = createContext<WidgetActivity | undefined>(undefined);
