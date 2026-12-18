@@ -1,28 +1,27 @@
-type Props = {
-    src: string;
-    srcSet?: string;
-    sizes?: string;
-    alt?: string;
-    objectPosition?: string;
-    className?: string;
-};
+import { isValidElement } from "react";
+import type { BannerSlide } from "../Types.ts";
 
-export const Image = (props: Props) => {
-    const {src, srcSet, sizes, alt, objectPosition, className} = props;
+export function Image({ slide }: { slide: BannerSlide }) {
+    const { image, title, jsx } = slide;
+    const offer = isValidElement(jsx) ? undefined : jsx;
+    const focal = image.focalPoint;
+    const objectPosition = focal ? `${focal.x * 100}% ${focal.y * 100}%` : undefined;
+
     return (
-        <div
-            className="re-zoom-container"
-        >
+        <figure className={jsx ? "visual" : "re-zoom-container"}>
             <img
-                src={src}
-                srcSet={srcSet}
-                sizes={sizes}
-                alt={alt || ""}
-                className={className}
-                style={{
-                    ...(objectPosition ? { objectPosition } : {})
-                }}
+                src={image.src}
+                srcSet={image.srcset}
+                sizes={image.sizes}
+                alt={image.alt ?? title?.text ?? ""}
+                style={{ objectPosition }}
+                className="re-banner-image"
             />
-        </div>
+            {offer && (
+                <figcaption className="price">
+                    From <b>{offer.price}</b>
+                </figcaption>
+            )}
+        </figure>
     );
-};
+}

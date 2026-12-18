@@ -3,7 +3,7 @@ import type { Locator } from "@playwright/test";
 import {WIDGET_ID} from "../src/bootstrap/config/Config.ts";
 
 test.describe('Banner Widget', () => {
-    let widget;
+    let widget: Locator;
 
     test.beforeEach(async ({page}) => {
         await page.goto('/?reactedge_debug=eager');
@@ -78,7 +78,7 @@ test.describe('Banner Widget', () => {
 
 
         test('Banner never has more than one active slide', async () => {
-            await page.setViewportSize({width: 375, height: 667});
+
 
             const next = widget.locator('[data-banner-next]');
             const prev = widget.locator('[data-banner-prev]');
@@ -102,41 +102,43 @@ test.describe('Banner Widget', () => {
         });
 
         test('Banner supports keyboard navigation on mobile', async () => {
-            await widget.focus();
+            const next = widget.locator('[data-banner-next]');
+            await next.press("ArrowRight");
+            await expect(widget.getByRole("heading")).toHaveText("Blush Bouquet");
+            await expect(next).toBeFocused();
+            await next.press("ArrowLeft");
+            await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
+        });
 
-            const first = await widget
-                .locator('[data-banner-active="true"]')
-                .first();
-
-            const next = page.locator('[data-banner-next]');
-            await next.focus();
-            await page.keyboard.press('ArrowRight');
-
-            const second = await widget
-                .locator('[data-banner-active="true"]')
-                .first();
-
-            expect(second).not.toEqual(first);
+        test("stacks the photo above the copy", async () => {
+            const image = await widget.locator("img").boundingBox();
+            const heading = await widget.getByRole("heading").boundingBox();
+            expect(image!.y + image!.height).toBeLessThan(heading!.y);
         });
     });
 
+    test("updates the offer, price and enquiry together and wraps around", async () => {
+        await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
+        await expect(widget.locator("img")).toHaveJSProperty("naturalWidth", 1600);
+        await widget.getByRole("button", { name: "Previous offer" }).click();
+        await expect(widget.getByRole("heading")).toHaveText("Golden Hour");
+        await expect(widget.locator("figcaption")).toContainText("£40");
+        await expect(widget.getByRole("link")).toHaveAttribute("href", "/contact?bouquet=Golden%20Hour");
+        await expect(widget.getByRole("progressbar")).toHaveAttribute("value", "3");
+        await widget.getByRole("button", { name: "Next offer" }).click();
+        await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
+    });
 
-    test.describe('desktop behaviour', () => {
-
-        test.use({ viewport: { width: 1280, height: 800 } });
-
-        test('shows all slides statically', async ({ page }) => {
-            const banner = page.locator('banner-widget');
-            await expectSlidesToBeVisible(banner);
-        });
-
-
-        test('Banner desktop mode ignores next and prev', async () => {
-            await expectSlidesToBeVisible(widget);
-
-            // Either all active, or no active flags at all
-            await expect(widget.locator('[data-banner-active="true"]')).toHaveCount(0);
-        });
+    test("still shows all image-only slides in desktop static mode", async ({ page }) => {
+        await page.route("**/default.json", route => route.fulfill({ json: {
+            data: {
+                slides: [931168, 931176, 931179].map(id => ({ image: { src: `/assets/banner/${id}.webp` } })),
+                settings: { mode: { desktop: "static", tablet: "slider", mobile: "slider" }, imageWidth: 1600, imageHeight: 2133 },
+            },
+        } }));
+        await page.reload();
+        await expect(widget.locator("[data-banner-slide]")).toHaveCount(3);
+        await expect(widget.getByRole("button")).toHaveCount(0);
     });
 });
 

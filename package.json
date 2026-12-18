@@ -1,9 +1,11 @@
 {
   "name": "widget-banner",
   "private": true,
-  "version": "0.7.7",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
+    "test": "tsx --tsconfig tsconfig.app.json --test tests/contract.test.tsx",
+    "test:browser": "playwright test",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:ssr": "vite build -c vite.npm.config.ts",

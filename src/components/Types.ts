@@ -1,3 +1,6 @@
+import type { ReactElement } from "react";
+import type { Offer } from "../bootstrap/config/ConfigSchema.ts";
+
 export interface NavigationProps {
     current: number;
     total: number;
@@ -15,6 +18,7 @@ export interface BannerStaticProps {
 }
 
 export interface BannerSlide {
+    jsx?: ReactElement | Offer | undefined;
     image: {
         src: string;
         srcset?: string;
@@ -39,6 +43,7 @@ export interface BannerTitle {
 }
 
 export interface BannerSlideProps {
+    navigation?: NavigationProps | undefined;
     slide: BannerSlide;
     tileMode: boolean
     isActive: boolean

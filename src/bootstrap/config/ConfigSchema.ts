@@ -1,3 +1,4 @@
+import { isValidElement, type ReactElement } from "react";
 import { z } from 'zod';
 import type {BannerSettingConfig, BannerSlide} from "../../components/Types.ts";
 
@@ -14,8 +15,25 @@ const ImageSchema = z.object({
     alt: z.string().optional(),
 }).strict();
 
+const text = z.string().trim().min(1);
+const OfferSchema = z.strictObject({
+    type: z.literal("offer"),
+    label: text,
+    heading: text,
+    emphasis: text,
+    description: text,
+    price: text,
+    action: z.strictObject({
+        label: text,
+        href: z.union([z.httpUrl(), text.regex(/^\/(?![/\\])[^\s\\]*$/)]),
+    }),
+});
+
+export type Offer = z.infer<typeof OfferSchema>;
+
 const SlideSchema = z.object({
-    image: ImageSchema
+    image: ImageSchema,
+    jsx: z.union([z.custom<ReactElement>(isValidElement), OfferSchema]).optional(),
 }).strict();
 
 export const WidgetConfigSchema = z.object({
