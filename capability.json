@@ -1,7 +1,7 @@
 {
   "id": "banner",
   "widget": "banner",
-  "description": "Displays images and offers in a gallery or carousel with optional enquiry links.",
+  "description": "Lets visitors browse images and offers and follow the action associated with each offer.",
   "useCases": [
     "In static mode, display all images and their associated offer details as defined in the contract.",
     "In slider mode, display the first slide defined in the contract on initial load.",
