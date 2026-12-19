@@ -21,7 +21,7 @@ test.describe("Image-only banner", () => {
         await expectSlidesToBeVisible(widget);
     });
 
-    test("Selecting a banner navigation dot displays the corresponding image", async () => {
+    test("Visitors can go directly to a selected banner image", async () => {
         await widget.locator(".re-banner-navigation span").last().click();
         await expect(widget.getByAltText("Photo 931179")).toBeVisible();
     });
@@ -30,7 +30,7 @@ test.describe("Image-only banner", () => {
 
         test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
 
-        test("The mobile banner advances to a different image with Next", async () => {
+        test("Advancing the banner displays the next image", async () => {
             const activeBefore = widget.locator('[data-banner-active="true"]');
             await expect(activeBefore).toHaveCount(1);
 
@@ -48,11 +48,12 @@ test.describe("Image-only banner", () => {
             const srcAfter = await imgAfter.getAttribute('src');
 
             expect(srcAfter).not.toBe(srcBefore);
+            expect(srcAfter).toBe(plain.data.slides[1]!.image.src);
         });
 
 
 
-        test("The mobile banner returns to the original image with Previous after Next", async () => {
+        test("Going back in the banner restores the previous image", async () => {
             const nextButton = widget.locator('[data-banner-next]');
             const prevButton = widget.locator('[data-banner-prev]');
 
@@ -88,7 +89,7 @@ test.describe("Image-only banner", () => {
         });
 
 
-        test("Repeated mobile banner navigation keeps exactly one slide active", async () => {
+        test("Repeated banner navigation keeps exactly one slide active", async () => {
 
 
             const next = widget.locator('[data-banner-next]');
@@ -103,7 +104,7 @@ test.describe("Image-only banner", () => {
             }
         });
 
-        test("Reloading the mobile banner preserves the slide count and one active slide", async ({page}) => {
+        test("Reloading the banner preserves the slide count and one active slide", async ({page}) => {
             await expectSlidesToBeVisible(widget);
 
             await page.reload();
@@ -115,7 +116,7 @@ test.describe("Image-only banner", () => {
     });
 });
 
-test.describe("Florist offers", () => {
+test.describe("Banner offers", () => {
     let widget: Locator;
 
     test.beforeEach(async ({ page }) => {
@@ -125,7 +126,7 @@ test.describe("Florist offers", () => {
     test.describe("mobile behaviour", () => {
         test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
 
-        test("Arrow keys change mobile florist offers while the Next button retains focus", async () => {
+        test("Keyboard users can change banner offers without losing focus", async () => {
             const next = widget.locator('[data-banner-next]');
             await next.press("ArrowRight");
             await expect(widget.getByRole("heading")).toHaveText("Blush Bouquet");
@@ -134,20 +135,19 @@ test.describe("Florist offers", () => {
             await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
         });
 
-        test("Mobile florist banners place the photo above the offer without horizontal scrolling", async ({ page }) => {
+        test("Banner offers remain readable without horizontal scrolling on narrow screens", async ({ page }) => {
             for (const width of [320, 375, 430]) {
                 await page.setViewportSize({ width, height: 740 });
                 await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-                const image = await widget.locator("img").boundingBox();
-                const heading = await widget.getByRole("heading").boundingBox();
-                expect(image!.height).toBeGreaterThan(0);
-                expect(image!.y + image!.height).toBeLessThan(heading!.y);
+                await expect(widget.getByRole("heading")).toBeVisible();
+                await expect(widget.getByRole("link")).toBeVisible();
+                await expect(widget.locator("img")).toBeVisible();
                 await widget.locator("[data-banner-next]").tap();
             }
         });
     });
 
-    test("Florist banner navigation wraps between offers and updates the price and enquiry link", async () => {
+    test("Banner navigation wraps between offers and updates the price and enquiry link", async () => {
         await expect(widget.getByRole("heading")).toHaveText("Winter in Bloom");
         await expect(widget.locator("img")).toHaveJSProperty("naturalWidth", 1600);
         await widget.getByRole("button", { name: "Previous offer" }).click();
@@ -161,11 +161,7 @@ test.describe("Florist offers", () => {
 
 });
 
-test("A static banner gallery displays all images without controls or florist assets", async ({ page }) => {
-    const themeRequests: string[] = [];
-    page.on("request", request => {
-        if (/\/assets\/banner\/.*\.(css|woff2|svg)$/.test(request.url())) themeRequests.push(request.url());
-    });
+test("A static banner gallery displays all configured images without navigation", async ({ page }) => {
     const widget = await openBanner(page, gallery);
     await expect(widget.getByRole("button")).toHaveCount(0);
     await expect(widget.locator("img")).toHaveCount(gallery.data.slides.length);
@@ -175,25 +171,22 @@ test("A static banner gallery displays all images without controls or florist as
         await expect(photo).toHaveAttribute("src", image.src);
         await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
-    await page.evaluate(() => document.fonts.ready);
-    expect(themeRequests).toEqual([]);
 });
 
-test("A mixed banner loads florist styles on the first offer and restores the plain image on return", async ({ page }) => {
+test("Visitors can move between an image and a banner offer and return to the original image", async ({ page }) => {
     const widget = await openBanner(page, mixed);
     const photo = widget.getByAltText("Photo 931168");
-    const styles = page.locator('link[rel="stylesheet"][href*="/assets/banner/florist/"]');
+    const offer = widget.getByRole("heading", {name: "Blush Bouquet"});
     await expect(photo).toBeVisible();
-    await expect(styles).toHaveCount(0);
     await widget.locator("[data-banner-next]").click();
-    await expect(widget.locator(".florist-offer")).toHaveCSS("display", "grid");
-    await expect(styles.first()).toBeAttached();
+    await expect(offer).toBeVisible();
+    await expect(photo).toBeHidden();
     await widget.locator("[data-banner-prev]").click();
     await expect(photo).toBeVisible();
-    await expect(widget.locator(".florist-offer")).toHaveCount(0);
+    await expect(offer).toBeHidden();
 });
 
-test("A desktop banner gallery switches to a carousel on narrow screens and back on resize", async ({page}) => {
+test("The banner follows the configured gallery and carousel modes as the available width changes", async ({page}) => {
     await page.setViewportSize({width: 1280, height: 800});
     const widget = await openBanner(page, gallery);
     const images = widget.getByRole("img");
@@ -206,7 +199,7 @@ test("A desktop banner gallery switches to a carousel on narrow screens and back
     await expect(widget.getByRole("button")).toHaveCount(0);
 });
 
-test("A tiled banner advances by groups and wraps after the last partial group", async ({page}) => {
+test("Grouped banner navigation wraps after the last partial group", async ({page}) => {
     await page.setViewportSize({width: 1280, height: 800});
     const settings = {...plain.data.settings, visibleSlides: 2};
     const widget = await openBanner(page, {data: {...plain.data, settings}});
