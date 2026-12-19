@@ -1,7 +1,18 @@
 {
   "id": "banner",
   "widget": "banner",
-  "description": "",
+  "description": "Displays images and offers in a gallery or carousel with optional enquiry links.",
+  "useCases": [
+    "In static mode, display all images and their associated offer details as defined in the contract.",
+    "In slider mode, display the first slide defined in the contract on initial load.",
+    "Allow visitors to navigate to the next slide and display its corresponding contract details.",
+    "Allow visitors to navigate to the previous slide and display its corresponding contract details.",
+    "Allow visitors to select a slide directly when navigation dots are available.",
+    "Allow visitors to navigate between slides using the keyboard.",
+    "Adapt the display mode to the available width according to the contract.",
+    "Display and navigate groups of slides according to the contract and available width.",
+    "Allow visitors to follow the action associated with an offer."
+  ],
   "signals": {
     "consumes": [],
     "emits": []
