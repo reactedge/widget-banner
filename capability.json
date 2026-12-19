@@ -1,7 +1,23 @@
 {
   "id": "banner",
   "widget": "banner",
-  "description": "",
+  "description": "Displays image galleries and navigable banners with optional florist offers.",
+  "useCases": [
+    "The image banner shows the first slide of the configured set",
+    "Selecting a banner navigation dot displays the corresponding image",
+    "The mobile banner advances to a different image with Next",
+    "The mobile banner returns to the original image with Previous after Next",
+    "Repeated mobile banner navigation keeps exactly one slide active",
+    "Reloading the mobile banner preserves the slide count and one active slide",
+    "Arrow keys change mobile florist offers while the Next button retains focus",
+    "Mobile florist banners place the photo above the offer without horizontal scrolling",
+    "Florist banner navigation wraps between offers and updates the price and enquiry link",
+    "A static banner gallery displays all images without controls or florist assets",
+    "A mixed banner loads florist styles on the first offer and restores the plain image on return",
+    "A desktop banner gallery switches to a carousel on narrow screens and back on resize",
+    "A tiled banner advances by groups and wraps after the last partial group",
+    "A single banner image retains its alternative text and responsive sources without navigation"
+  ],
   "signals": {
     "consumes": [],
     "emits": []
