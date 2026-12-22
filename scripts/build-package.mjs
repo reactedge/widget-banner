@@ -1,4 +1,4 @@
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, URL } from "node:url";
 import { build } from "vite";
 import { buildNpmPackage } from "../../../packages/widget-build/shared-resources/widget-preset/buildNpmPackage.mjs";
 

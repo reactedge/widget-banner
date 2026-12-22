@@ -1,19 +1,12 @@
 import { isValidElement, type ReactElement } from "react";
 import { z } from 'zod';
-import type {BannerSettingConfig, BannerSlide} from "../../components/Types.ts";
-
-export interface WidgetConfig {
-    readonly slides: BannerSlide[]
-
-    readonly settings: BannerSettingConfig;
-}
 
 const ImageSchema = z.object({
     src: z.string(),
     srcset: z.string().optional(),
     sizes: z.string().optional(),
     alt: z.string().optional(),
-}).strict();
+}).strict().transform(image => normalizeOptionalFields(image, ["srcset", "sizes", "alt"]));
 
 const text = z.string().trim().min(1);
 const OfferSchema = z.strictObject({
@@ -58,11 +51,15 @@ export const WidgetConfigSchema = z.object({
 export type SchemaWidgetConfig =
     z.infer<typeof WidgetConfigSchema>;
 
+export type WidgetConfig = Readonly<SchemaWidgetConfig["data"]>;
+
 export function parseConfig(
     input: unknown
 ): SchemaWidgetConfig {
     return WidgetConfigSchema.parse(input);
 }
+
+type Normalized<T, K extends keyof T> = Omit<T, K> & { [P in K]?: Exclude<T[P], undefined> };
 
 export function normalizeOptionalFields<
     T extends Record<string, unknown>,
@@ -70,7 +67,7 @@ export function normalizeOptionalFields<
 >(
     data: T,
     optionalFields: K[]
-): Omit<T, K> {
+): Normalized<T, K> {
 
     const result = { ...data };
 
@@ -80,5 +77,5 @@ export function normalizeOptionalFields<
         }
     }
 
-    return result;
+    return result as Normalized<T, K>;
 }
